@@ -1,0 +1,31 @@
+-- Define las variables
+local npc = game.Workspace.NPC -- Reemplaza con el NPC que desees
+local auraRange = 10 -- Rango del aura
+local damage = 10 -- Daño que causa el aura
+
+-- Función para detectar jugadores en el aura
+local function detectPlayers()
+    local playersInRange = {}
+    for _, player in pairs(game.Players:GetPlayers()) do
+        if player.Character and (player.Character.HumanoidRootPart.Position - npc.HumanoidRootPart.Position).Magnitude <= auraRange then
+            table.insert(playersInRange, player)
+        end
+    end
+    return playersInRange
+end
+
+-- Función para dañar a los jugadores en el aura
+local function damagePlayers(players)
+    for _, player in pairs(players) do
+        if player.Character and player.Character:FindFirstChild("Humanoid") then
+            player.Character.Humanoid:TakeDamage(damage)
+        end
+    end
+end
+
+-- Loop para detectar y dañar a los jugadores
+while true do
+    local playersInRange = detectPlayers()
+    damagePlayers(playersInRange)
+    wait(1) -- Ajusta el tiempo de espera según sea necesario
+end
